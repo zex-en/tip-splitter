@@ -1,0 +1,237 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-strong: #e7ebf3;
+  --border: #d7dee8;
+  --text: #102a43;
+  --muted: #627d98;
+  --accent: #0f7ef8;
+  --accent-strong: #094ca7;
+  --error: #d34d4d;
+  --shadow: 0 18px 40px rgba(16, 42, 67, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, rgba(15, 126, 248, 0.12), transparent 28%),
+    radial-gradient(circle at top right, rgba(15, 126, 248, 0.08), transparent 22%),
+    var(--bg);
+  color: var(--text);
+}
+
+.app-shell {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+p {
+  margin: 0.75rem auto 0;
+  color: var(--muted);
+  max-width: 42rem;
+}
+
+.calculator-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+
+.input-panel,
+.output-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 1.75rem;
+}
+
+.field-group {
+  margin-bottom: 1.4rem;
+}
+
+.field-group:last-of-type {
+  margin-bottom: 0.6rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.field-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.input-panel input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.95rem 1rem;
+  font-size: 1rem;
+  color: var(--text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-panel input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(15, 126, 248, 0.12);
+}
+
+.field-with-prefix {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.prefix,
+.suffix {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.tip-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.tip-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--surface-strong);
+  color: var(--text);
+  padding: 0.9rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.tip-btn:hover,
+.tip-btn:focus-visible {
+  background-color: #e2edff;
+}
+
+.tip-btn.active {
+  background: var(--accent);
+  color: white;
+  border-color: rgba(15, 126, 248, 0.3);
+}
+
+.error-message {
+  color: var(--error);
+  font-size: 0.95rem;
+  min-height: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+.reset-wrap {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.reset-btn {
+  border: none;
+  border-radius: 14px;
+  background: var(--accent-strong);
+  color: white;
+  font-weight: 700;
+  padding: 0.95rem 1.35rem;
+  cursor: pointer;
+}
+
+.reset-btn:hover,
+.reset-btn:focus-visible {
+  background: #073f91;
+}
+
+.output-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.output-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-radius: 18px;
+  background: var(--surface-strong);
+}
+
+.highlight-card {
+  background: linear-gradient(180deg, #0f7ef8 0%, #0a5cb7 100%);
+  color: white;
+}
+
+.output-label {
+  margin: 0 0 0.3rem;
+  font-weight: 600;
+}
+
+.output-subtext {
+  margin: 0;
+  color: inherit;
+  opacity: 0.8;
+  font-size: 0.96rem;
+}
+
+.output-value {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 700;
+}
+
+@media (max-width: 820px) {
+  .calculator-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tip-buttons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .app-shell {
+    padding: 1.25rem;
+  }
+
+  .tip-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .output-value {
+    font-size: 1.35rem;
+  }
+}

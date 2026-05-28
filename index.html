@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tip Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header>
+      <h1>Tip Calculator</h1>
+      <p>Split a bill with live totals, tip presets, and inline validation.</p>
+    </header>
+
+    <section class="calculator-grid">
+      <form class="input-panel" novalidate>
+        <div class="field-group">
+          <label for="bill">Bill amount</label>
+          <div class="field-with-prefix">
+            <span class="prefix">$</span>
+            <input id="bill" name="bill" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" />
+          </div>
+          <p class="error-message" id="bill-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field-group">
+          <div class="field-header">
+            <label for="tip-custom">Tip percentage</label>
+            <span class="hint">Choose a preset or enter custom</span>
+          </div>
+          <div class="tip-buttons" role="group" aria-label="Tip percentage presets">
+            <button type="button" class="tip-btn" data-tip="10">10%</button>
+            <button type="button" class="tip-btn" data-tip="15">15%</button>
+            <button type="button" class="tip-btn" data-tip="20">20%</button>
+            <button type="button" class="tip-btn" data-tip="25">25%</button>
+          </div>
+          <div class="field-with-prefix custom-tip">
+            <input id="tip-custom" name="tip" type="text" inputmode="decimal" autocomplete="off" placeholder="Custom %" />
+            <span class="suffix">%</span>
+          </div>
+          <p class="error-message" id="tip-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field-group">
+          <label for="people">Number of people</label>
+          <input id="people" name="people" type="text" inputmode="numeric" autocomplete="off" placeholder="1" />
+          <p class="error-message" id="people-error" aria-live="polite"></p>
+        </div>
+
+        <div class="reset-wrap">
+          <button type="button" id="reset-btn" class="reset-btn">Reset</button>
+        </div>
+      </form>
+
+      <aside class="output-panel" aria-live="polite">
+        <div class="output-card">
+          <div>
+            <p class="output-label">Tip amount</p>
+            <p class="output-subtext">Total tip on the bill</p>
+          </div>
+          <p class="output-value" id="tip-amount">$0.00</p>
+        </div>
+        <div class="output-card">
+          <div>
+            <p class="output-label">Grand total</p>
+            <p class="output-subtext">Bill + tip</p>
+          </div>
+          <p class="output-value" id="grand-total">$0.00</p>
+        </div>
+        <div class="output-card highlight-card">
+          <div>
+            <p class="output-label">Per person</p>
+            <p class="output-subtext">Split total evenly</p>
+          </div>
+          <p class="output-value" id="per-person">$0.00</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
